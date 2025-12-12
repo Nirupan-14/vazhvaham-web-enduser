@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+
+@keyframes top-to-bottom {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bottom-to-top {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animation classes */
+.top-to-bottom {
+  animation: top-to-bottom 0.7s ease-out forwards;
+}
+
+.bottom-to-top {
+  animation: bottom-to-top 0.7s ease-out forwards;
+}
+
+.heading-clamp {
+  line-height: 1.2;
+  height: 2.4em; /* Fixed height for two lines */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limits to two lines */
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis; /* Adds "..." for overflow */
+}
+
+#wwaDropdownHoverButton:hover #wwaDropdownHover, #nwsDropdownHoverButton:hover #nwsDropdownHover {display: block;}
